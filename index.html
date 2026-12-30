@@ -61,7 +61,21 @@
   .info-val{font-weight:600;color:#e8eaf0}
   .footer{text-align:center;padding:1.5rem;font-size:12px;color:#374151;border-top:1px solid #1e2435;margin-top:1rem}
   .footer strong{color:#5cb85c}
-  @media(max-width:420px){.input-row{grid-template-columns:1fr}.metrics-grid{grid-template-columns:1fr 1fr}}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#1a1f2e;border:1px solid #1e2435;border-radius:12px;padding:6px;margin-bottom:1.25rem}
+  .tab-btn{background:transparent;border:none;border-radius:8px;color:#9ca3af;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:10px 12px;cursor:pointer;transition:background .2s,color .2s}
+  .tab-btn:hover{color:#e8eaf0}
+  .tab-btn.active{background:#5cb85c;color:#fff}
+  .sum-col-headers{display:grid;grid-template-columns:28px 1fr 1fr 36px;gap:8px;align-items:center;font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;padding:0 2px}
+  .bloque-row{display:grid;grid-template-columns:28px 1fr 1fr 36px;gap:8px;align-items:center;margin-bottom:8px}
+  .bloque-num{font-size:12px;font-weight:700;color:#5cb85c;text-align:center}
+  .bloque-row input{padding:10px 12px;font-size:15px}
+  .btn-del{width:36px;height:40px;background:#0f1117;border:1px solid #2a3040;border-radius:10px;color:#6b7280;font-size:14px;cursor:pointer;transition:border-color .2s,color .2s,background .2s;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif}
+  .btn-del:hover{border-color:#f87171;color:#f87171;background:#2a1a1a}
+  .btn-del:disabled{opacity:0.3;cursor:not-allowed}
+  .btn-del:disabled:hover{border-color:#2a3040;color:#6b7280;background:#0f1117}
+  .btn-add{width:100%;background:transparent;color:#5cb85c;border:1px dashed #2d4a2d;border-radius:10px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;margin-top:4px;font-family:'Inter',sans-serif;transition:background .2s,border-color .2s}
+  .btn-add:hover{background:rgba(92,184,92,0.08);border-color:#5cb85c}
+  @media(max-width:420px){.input-row{grid-template-columns:1fr}.metrics-grid{grid-template-columns:1fr 1fr}.sum-col-headers,.bloque-row{grid-template-columns:24px 1fr 1fr 32px;gap:6px}.bloque-row input{padding:9px 8px;font-size:14px}.btn-del{width:32px;height:38px}}
 </style>
 </head>
 <body>
@@ -74,6 +88,13 @@
 </div>
 
 <div class="container">
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" id="btn-tab-calc" type="button" role="tab" aria-selected="true" onclick="cambiarTab('tab-calc')">Calculadora</button>
+    <button class="tab-btn" id="btn-tab-sum" type="button" role="tab" aria-selected="false" onclick="cambiarTab('tab-sum')">Sumadora de bloques</button>
+  </div>
+
+  <div id="tab-calc">
 
   <div class="card">
     <div class="card-title">
@@ -166,6 +187,119 @@
 
   </div>
 
+  </div>
+
+  <div id="tab-sum" style="display:none">
+
+    <div class="card">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Suma tus bloques de vueltas
+      </div>
+
+      <p style="font-size:12px;color:#6b7280;margin-bottom:1rem">Agrega cada serie o bloque (ej: 5 vueltas en 6:20, 5 en 6:15...) y saca el total y el ritmo promedio.</p>
+
+      <div class="sum-col-headers">
+        <span></span>
+        <span>Vueltas</span>
+        <span>Tiempo (mm:ss)</span>
+        <span></span>
+      </div>
+
+      <div id="bloques-list"></div>
+
+      <button type="button" class="btn-add" onclick="agregarBloque()">+ Agregar bloque</button>
+
+      <div id="err-sum" class="error"></div>
+
+      <div style="margin-top:1.25rem">
+        <button type="button" class="btn-calc" onclick="calcularSumadora()">Calcular promedio →</button>
+        <button type="button" class="btn-clear" onclick="limpiarSumadora()">Limpiar</button>
+      </div>
+    </div>
+
+    <div class="results" id="results-sum">
+
+      <div class="card">
+        <div class="card-title">🏅 Promedio total de tus bloques</div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-icon">🔄</div>
+            <div class="metric-val" id="rs-vueltas">—</div>
+            <div class="metric-label">Total vueltas</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">📏</div>
+            <div class="metric-val" id="rs-dist">—</div>
+            <div class="metric-label">Distancia total</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">⏱️</div>
+            <div class="metric-val green" id="rs-tiempo">—</div>
+            <div class="metric-label">Tiempo total</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">⚡</div>
+            <div class="metric-val green" id="rs-ritmo">—</div>
+            <div class="metric-label">Ritmo promedio</div>
+          </div>
+        </div>
+
+        <div class="section-sep"></div>
+
+        <div class="info-row">
+          <span class="info-key">Tiempo promedio por vuelta (367.5 m)</span>
+          <span class="info-val" id="rs-tvuelta">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Tiempo promedio por bloque</span>
+          <span class="info-val" id="rs-tbloque">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Velocidad promedio</span>
+          <span class="info-val" id="rs-vel">—</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 Desglose por bloque</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bloque</th>
+                <th>Vueltas</th>
+                <th>Distancia</th>
+                <th>Tiempo</th>
+                <th>Ritmo /km</th>
+                <th>Por vuelta</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-bloques"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 Índice de referencias a tu ritmo promedio</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Objetivo</th>
+                <th>Distancia</th>
+                <th>Tiempo estimado</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-ref-sum"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
   <div class="footer">Hecho con ❤️ para los corredores de <strong>Carora</strong></div>
 </div>
 
@@ -194,15 +328,67 @@ function segsAStr(s){
 }
 
 function ritmoStr(segsKm){
-  const m=Math.floor(segsKm/60), s=Math.round(segsKm%60);
-  return `${m}:${String(s).padStart(2,'0')}/km`;
+  const total = Math.round(segsKm);
+  const m = Math.floor(total / 60), s = total % 60;
+  return `${m}:${String(s).padStart(2, '0')}/km`;
 }
 
-function showErr(msg){
-  const el=document.getElementById('err');
+function showErr(msg, id='err'){
+  const el=document.getElementById(id);
   el.textContent=msg; el.style.display='block';
 }
-function hideErr(){document.getElementById('err').style.display='none';}
+function hideErr(id='err'){document.getElementById(id).style.display='none';}
+
+function formatNum(n){
+  return Number.isInteger(n) ? String(n) : String(parseFloat(n.toFixed(2)));
+}
+
+function renderTablaReferencias(tbodyId, ritmoSegKm, vueltasActivas){
+  const vV=(n,km)=>`${(km*1000/DIST_VUELTA).toFixed(1)} vueltas (${km} km)`;
+  const refs=[
+    {label:'1 vuelta',v:1},
+    {label:'5 vueltas',v:5},
+    {label:'10 vueltas',v:10},
+    {label:'15 vueltas',v:15},
+    {label:'20 vueltas',v:20},
+    {label:'25 vueltas',v:25},
+    {label:vV(1,1),v:1000/DIST_VUELTA},
+    {label:vV(3,3),v:3000/DIST_VUELTA},
+    {label:vV(5,5),v:5000/DIST_VUELTA},
+    {label:vV(10,10),v:10000/DIST_VUELTA},
+    {label:vV(15,15),v:15000/DIST_VUELTA},
+    {label:`${(21097/DIST_VUELTA).toFixed(1)} vueltas (Media Maratón)`,v:21097/DIST_VUELTA},
+    {label:`${(42195/DIST_VUELTA).toFixed(1)} vueltas (Maratón)`,v:42195/DIST_VUELTA},
+  ];
+
+  let rows='';
+  refs.forEach(r=>{
+    const d=(r.v*DIST_VUELTA/1000).toFixed(2);
+    const t=segsAStr(ritmoSegKm*d);
+    const isActive=Math.abs(r.v-vueltasActivas)<0.01;
+    rows+=`<tr${isActive?' style="background:rgba(92,184,92,0.07)"':''}>
+      <td class="td-main">${r.label}${isActive?' <span class="badge-ref">tu entreno</span>':''}</td>
+      <td class="td-dist">${d} km</td>
+      <td class="td-time">${t}</td>
+    </tr>`;
+  });
+  document.getElementById(tbodyId).innerHTML=rows;
+}
+
+let tabActual = 'tab-calc';
+
+function cambiarTab(tabId){
+  tabActual = tabId;
+  const isCalc = tabId === 'tab-calc';
+  document.getElementById('tab-calc').style.display = isCalc ? 'block' : 'none';
+  document.getElementById('tab-sum').style.display = isCalc ? 'none' : 'block';
+  const btnCalc = document.getElementById('btn-tab-calc');
+  const btnSum = document.getElementById('btn-tab-sum');
+  btnCalc.classList.toggle('active', isCalc);
+  btnSum.classList.toggle('active', !isCalc);
+  btnCalc.setAttribute('aria-selected', String(isCalc));
+  btnSum.setAttribute('aria-selected', String(!isCalc));
+}
 
 function calcular(){
   hideErr();
@@ -237,42 +423,14 @@ function calcular(){
   const vel=(distKm/(tiempoSeg/3600)).toFixed(2);
   const tVuelta=tiempoSeg/vueltas;
 
-  document.getElementById('r-vueltas').textContent=vueltas;
+  document.getElementById('r-vueltas').textContent=formatNum(vueltas);
   document.getElementById('r-dist').textContent=distKm.toFixed(2)+' km';
   document.getElementById('r-tiempo').textContent=segsAStr(tiempoSeg);
   document.getElementById('r-ritmo').textContent=ritmoStr(ritmoSegKm);
   document.getElementById('r-tvuelta').textContent=segsAStr(tVuelta)+' / vuelta';
   document.getElementById('r-vel').textContent=vel+' km/h';
 
-  const vV=(n,km)=>`${(km*1000/DIST_VUELTA).toFixed(1)} vueltas (${km} km)`;
-  const refs=[
-    {label:'1 vuelta',v:1},
-    {label:'5 vueltas',v:5},
-    {label:'10 vueltas',v:10},
-    {label:'15 vueltas',v:15},
-    {label:'20 vueltas',v:20},
-    {label:'25 vueltas',v:25},
-    {label:vV(1,1),v:1000/DIST_VUELTA},
-    {label:vV(3,3),v:3000/DIST_VUELTA},
-    {label:vV(5,5),v:5000/DIST_VUELTA},
-    {label:vV(10,10),v:10000/DIST_VUELTA},
-    {label:vV(15,15),v:15000/DIST_VUELTA},
-    {label:`${(21097/DIST_VUELTA).toFixed(1)} vueltas (Media Maratón)`,v:21097/DIST_VUELTA},
-    {label:`${(42195/DIST_VUELTA).toFixed(1)} vueltas (Maratón)`,v:42195/DIST_VUELTA},
-  ];
-
-  let rows='';
-  refs.forEach(r=>{
-    const d=(r.v*DIST_VUELTA/1000).toFixed(2);
-    const t=segsAStr(ritmoSegKm*d);
-    const isActive=Math.abs(r.v-vueltas)<0.01;
-    rows+=`<tr${isActive?' style="background:rgba(92,184,92,0.07)"':''}>
-      <td class="td-main">${r.label}${isActive?' <span class="badge-ref">tu entreno</span>':''}</td>
-      <td class="td-dist">${d} km</td>
-      <td class="td-time">${t}</td>
-    </tr>`;
-  });
-  document.getElementById('tabla-ref').innerHTML=rows;
+  renderTablaReferencias('tabla-ref', ritmoSegKm, vueltas);
 
   const res=document.getElementById('results');
   res.style.display='block';
@@ -285,7 +443,140 @@ function limpiar(){
   hideErr();
 }
 
-document.addEventListener('keydown',e=>{if(e.key==='Enter')calcular();});
+const PLACEHOLDERS_TIEMPO = ['6:20', '6:15', '6:20'];
+
+function crearBloqueRow(tiempoPlaceholder='6:20'){
+  const row = document.createElement('div');
+  row.className = 'bloque-row';
+  row.innerHTML = `
+    <span class="bloque-num">#1</span>
+    <input type="number" class="b-vueltas" min="0.1" step="any" placeholder="5" aria-label="Vueltas del bloque" />
+    <input type="text" class="b-tiempo" placeholder="${tiempoPlaceholder}" aria-label="Tiempo del bloque" />
+    <button type="button" class="btn-del" title="Eliminar bloque" aria-label="Eliminar bloque" onclick="eliminarBloque(this)">✕</button>
+  `;
+  return row;
+}
+
+function renumerarBloques(){
+  const rows = document.querySelectorAll('#bloques-list .bloque-row');
+  rows.forEach((row, i) => {
+    row.querySelector('.bloque-num').textContent = `#${i + 1}`;
+    row.querySelector('.btn-del').disabled = rows.length <= 1;
+  });
+}
+
+function agregarBloque(tiempoPlaceholder){
+  const list = document.getElementById('bloques-list');
+  const idx = list.children.length;
+  const ph = tiempoPlaceholder || PLACEHOLDERS_TIEMPO[idx % PLACEHOLDERS_TIEMPO.length];
+  list.appendChild(crearBloqueRow(ph));
+  renumerarBloques();
+}
+
+function eliminarBloque(btn){
+  const list = document.getElementById('bloques-list');
+  if(list.children.length <= 1) return;
+  btn.closest('.bloque-row').remove();
+  renumerarBloques();
+}
+
+function initSumadora(){
+  const list = document.getElementById('bloques-list');
+  list.innerHTML = '';
+  PLACEHOLDERS_TIEMPO.forEach(ph => agregarBloque(ph));
+}
+
+function calcularSumadora(){
+  hideErr('err-sum');
+  const rows = document.querySelectorAll('#bloques-list .bloque-row');
+  const bloques = [];
+
+  for(let i = 0; i < rows.length; i++){
+    const num = i + 1;
+    const vStr = rows[i].querySelector('.b-vueltas').value.trim();
+    const tStr = rows[i].querySelector('.b-tiempo').value.trim();
+
+    if(!vStr && !tStr) continue;
+    if(!vStr || !tStr){
+      return showErr(`Completa vueltas y tiempo en el bloque #${num}.`, 'err-sum');
+    }
+
+    const vueltas = parseFloat(vStr);
+    if(isNaN(vueltas) || vueltas <= 0){
+      return showErr(`Vueltas inválidas en el bloque #${num}.`, 'err-sum');
+    }
+
+    const tiempoSeg = parseTiempo(tStr);
+    if(tiempoSeg === null || tiempoSeg <= 0){
+      return showErr(`Tiempo inválido en el bloque #${num}. Usa mm:ss o hh:mm:ss.`, 'err-sum');
+    }
+
+    const distKm = (vueltas * DIST_VUELTA) / 1000;
+    const ritmoSegKm = tiempoSeg / distKm;
+    const tVuelta = tiempoSeg / vueltas;
+
+    bloques.push({ num, vueltas, distKm, tiempoSeg, ritmoSegKm, tVuelta });
+  }
+
+  if(bloques.length === 0){
+    return showErr('Ingresa al menos un bloque con vueltas y tiempo.', 'err-sum');
+  }
+
+  const totalVueltas = bloques.reduce((acc, b) => acc + b.vueltas, 0);
+  const totalDistKm = bloques.reduce((acc, b) => acc + b.distKm, 0);
+  const totalTiempoSeg = bloques.reduce((acc, b) => acc + b.tiempoSeg, 0);
+  const ritmoPromSegKm = totalTiempoSeg / totalDistKm;
+  const tVueltaProm = totalTiempoSeg / totalVueltas;
+  const tBloqueProm = totalTiempoSeg / bloques.length;
+  const velProm = (totalDistKm / (totalTiempoSeg / 3600)).toFixed(2);
+
+  document.getElementById('rs-vueltas').textContent = formatNum(totalVueltas);
+  document.getElementById('rs-dist').textContent = totalDistKm.toFixed(2) + ' km';
+  document.getElementById('rs-tiempo').textContent = segsAStr(totalTiempoSeg);
+  document.getElementById('rs-ritmo').textContent = ritmoStr(ritmoPromSegKm);
+  document.getElementById('rs-tvuelta').textContent = segsAStr(tVueltaProm) + ' / vuelta';
+  document.getElementById('rs-tbloque').textContent = segsAStr(tBloqueProm) + ' / bloque';
+  document.getElementById('rs-vel').textContent = velProm + ' km/h';
+
+  let minRitmo = Infinity;
+  if(bloques.length > 1){
+    minRitmo = Math.min(...bloques.map(b => b.ritmoSegKm));
+  }
+
+  const tbodyBloques = bloques.map(b => {
+    const isFastest = bloques.length > 1 && Math.abs(b.ritmoSegKm - minRitmo) < 0.01;
+    return `<tr${isFastest ? ' style="background:rgba(92,184,92,0.07)"' : ''}>
+      <td class="td-main">#${b.num}${isFastest ? ' <span class="badge-ref">más rápido</span>' : ''}</td>
+      <td>${formatNum(b.vueltas)}</td>
+      <td class="td-dist">${b.distKm.toFixed(2)} km</td>
+      <td>${segsAStr(b.tiempoSeg)}</td>
+      <td class="td-time">${ritmoStr(b.ritmoSegKm)}</td>
+      <td>${segsAStr(b.tVuelta)}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('tabla-bloques').innerHTML = tbodyBloques;
+
+  renderTablaReferencias('tabla-ref-sum', ritmoPromSegKm, totalVueltas);
+
+  const res = document.getElementById('results-sum');
+  res.style.display = 'block';
+  res.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function limpiarSumadora(){
+  initSumadora();
+  document.getElementById('results-sum').style.display = 'none';
+  hideErr('err-sum');
+}
+
+initSumadora();
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Enter'){
+    if(tabActual === 'tab-calc') calcular();
+    else calcularSumadora();
+  }
+});
 </script>
 </body>
 </html>
