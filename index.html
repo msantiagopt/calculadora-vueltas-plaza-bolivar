@@ -61,10 +61,20 @@
   .info-val{font-weight:600;color:#e8eaf0}
   .footer{text-align:center;padding:1.5rem;font-size:12px;color:#374151;border-top:1px solid #1e2435;margin-top:1rem}
   .footer strong{color:#5cb85c}
-  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#1a1f2e;border:1px solid #1e2435;border-radius:12px;padding:6px;margin-bottom:1.25rem}
-  .tab-btn{background:transparent;border:none;border-radius:8px;color:#9ca3af;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;padding:10px 12px;cursor:pointer;transition:background .2s,color .2s}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#1a1f2e;border:1px solid #1e2435;border-radius:12px;padding:6px;margin-bottom:1.25rem}
+  .tab-btn{background:transparent;border:none;border-radius:8px;color:#9ca3af;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;padding:10px 8px;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
   .tab-btn:hover{color:#e8eaf0}
   .tab-btn.active{background:#5cb85c;color:#fff}
+  select{width:100%;background:#0f1117;border:1px solid #2a3040;border-radius:10px;padding:12px 12px;font-size:15px;color:#fff;font-family:'Inter',sans-serif;transition:border-color .2s;cursor:pointer}
+  select:focus{outline:none;border-color:#5cb85c;box-shadow:0 0 0 3px rgba(92,184,92,0.1)}
+  .dist-unidad-row{display:grid;grid-template-columns:1fr 145px;gap:10px}
+  .preset-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+  .preset-btn{background:#0f1117;border:1px solid #2a3040;border-radius:8px;color:#9ca3af;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:6px 10px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+  .preset-btn:hover{border-color:#5cb85c;color:#5cb85c;background:rgba(92,184,92,0.08)}
+  .sub-section-title{font-size:12px;font-weight:600;color:#5cb85c;text-transform:uppercase;letter-spacing:0.6px;margin:0.25rem 0 0.5rem}
+  .vdot-note{font-size:12px;color:#6b7280;text-align:center;margin-top:0.75rem}
+  .vdot-note a{color:#5cb85c;text-decoration:none;font-weight:600}
+  .vdot-note a:hover{text-decoration:underline}
   .sum-col-headers{display:grid;grid-template-columns:28px 1fr 1fr 36px;gap:8px;align-items:center;font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;padding:0 2px}
   .bloque-row{display:grid;grid-template-columns:28px 1fr 1fr 36px;gap:8px;align-items:center;margin-bottom:8px}
   .bloque-num{font-size:12px;font-weight:700;color:#5cb85c;text-align:center}
@@ -75,6 +85,7 @@
   .btn-del:disabled:hover{border-color:#2a3040;color:#6b7280;background:#0f1117}
   .btn-add{width:100%;background:transparent;color:#5cb85c;border:1px dashed #2d4a2d;border-radius:10px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;margin-top:4px;font-family:'Inter',sans-serif;transition:background .2s,border-color .2s}
   .btn-add:hover{background:rgba(92,184,92,0.08);border-color:#5cb85c}
+  @media(max-width:520px){.tabs{grid-template-columns:1fr 1fr}.dist-unidad-row{grid-template-columns:1fr 120px}}
   @media(max-width:420px){.input-row{grid-template-columns:1fr}.metrics-grid{grid-template-columns:1fr 1fr}.sum-col-headers,.bloque-row{grid-template-columns:24px 1fr 1fr 32px;gap:6px}.bloque-row input{padding:9px 8px;font-size:14px}.btn-del{width:32px;height:38px}}
 </style>
 </head>
@@ -90,8 +101,10 @@
 <div class="container">
 
   <div class="tabs" role="tablist">
-    <button class="tab-btn active" id="btn-tab-calc" type="button" role="tab" aria-selected="true" onclick="cambiarTab('tab-calc')">Calculadora</button>
-    <button class="tab-btn" id="btn-tab-sum" type="button" role="tab" aria-selected="false" onclick="cambiarTab('tab-sum')">Sumadora de bloques</button>
+    <button class="tab-btn active" id="btn-tab-calc" type="button" role="tab" aria-selected="true" onclick="cambiarTab('tab-calc')">Plaza Bolívar</button>
+    <button class="tab-btn" id="btn-tab-sum" type="button" role="tab" aria-selected="false" onclick="cambiarTab('tab-sum')">Sumadora</button>
+    <button class="tab-btn" id="btn-tab-gen" type="button" role="tab" aria-selected="false" onclick="cambiarTab('tab-gen')">Ritmos y Splits</button>
+    <button class="tab-btn" id="btn-tab-vdot" type="button" role="tab" aria-selected="false" onclick="cambiarTab('tab-vdot')">V.O2 (VDOT)</button>
   </div>
 
   <div id="tab-calc">
@@ -166,6 +179,18 @@
       <div class="info-row">
         <span class="info-key">Velocidad promedio</span>
         <span class="info-val" id="r-vel">—</span>
+      </div>
+
+      <div class="section-sep"></div>
+      <div class="sub-section-title">🏟️ Equivalencia en Pista (400 m)</div>
+
+      <div class="info-row">
+        <span class="info-key">Tiempo por vuelta en pista (400 m)</span>
+        <span class="info-val" id="r-tpista">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Equivalente en vueltas de pista</span>
+        <span class="info-val" id="r-vpista">—</span>
       </div>
     </div>
 
@@ -259,6 +284,18 @@
           <span class="info-key">Velocidad promedio</span>
           <span class="info-val" id="rs-vel">—</span>
         </div>
+
+        <div class="section-sep"></div>
+        <div class="sub-section-title">🏟️ Equivalencia en Pista (400 m)</div>
+
+        <div class="info-row">
+          <span class="info-key">Tiempo promedio en pista (400 m)</span>
+          <span class="info-val" id="rs-tpista">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Equivalente en vueltas de pista</span>
+          <span class="info-val" id="rs-vpista">—</span>
+        </div>
       </div>
 
       <div class="card">
@@ -273,6 +310,7 @@
                 <th>Tiempo</th>
                 <th>Ritmo /km</th>
                 <th>Por vuelta</th>
+                <th>Pista 400m</th>
               </tr>
             </thead>
             <tbody id="tabla-bloques"></tbody>
@@ -300,11 +338,178 @@
 
   </div>
 
+  <div id="tab-gen" style="display:none">
+
+    <div class="card">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Calculadora de ritmos y parciales
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="preset-btn" onclick="setPresetGen('400','m')">400 m</button>
+        <button type="button" class="preset-btn" onclick="setPresetGen('1','km')">1K</button>
+        <button type="button" class="preset-btn" onclick="setPresetGen('3','km')">3K</button>
+        <button type="button" class="preset-btn" onclick="setPresetGen('5','km')">5K</button>
+        <button type="button" class="preset-btn" onclick="setPresetGen('10','km')">10K</button>
+        <button type="button" class="preset-btn" onclick="setPresetGen('21.097','km')">21.1K</button>
+        <button type="button" class="preset-btn" onclick="setPresetGen('42.195','km')">42.2K</button>
+      </div>
+
+      <div class="input-group">
+        <label>Distancia (sin límite de decimales)</label>
+        <div class="dist-unidad-row">
+          <input type="text" id="gen-dist" inputmode="decimal" placeholder="Ej: 20.299 o 1.235" />
+          <select id="gen-unidad" aria-label="Unidad de distancia">
+            <option value="km">Kilómetros</option>
+            <option value="m">Metros</option>
+            <option value="mi">Millas</option>
+          </select>
+        </div>
+        <div class="hint">Puedes escribir decimales con punto o coma (ej: 4.565, 20,299)</div>
+      </div>
+
+      <p style="font-size:12px;color:#4b5563;text-align:center;margin-bottom:0.75rem">Escribe el tiempo <strong>o</strong> el ritmo — calcula el que falte</p>
+
+      <div class="input-row">
+        <div class="input-group" style="margin-bottom:0">
+          <label>Tiempo objetivo / realizado</label>
+          <input type="text" id="gen-tiempo" placeholder="45:00" />
+          <div class="hint">hh:mm:ss o mm:ss</div>
+        </div>
+        <div class="input-group" style="margin-bottom:0">
+          <label>Ritmo (min/km)</label>
+          <input type="text" id="gen-ritmo" placeholder="4:30" />
+          <div class="hint">mm:ss por km</div>
+        </div>
+      </div>
+
+      <div class="input-group" style="margin-top:1rem">
+        <label>Estrategia de parciales (Splits)</label>
+        <select id="gen-estrategia">
+          <option value="parejo">Ritmo parejo (0%)</option>
+          <option value="neg2">Negative split suave (±2%)</option>
+          <option value="neg4">Negative split fuerte (±4%)</option>
+        </select>
+      </div>
+
+      <div id="err-gen" class="error"></div>
+
+      <div style="margin-top:1.25rem">
+        <button type="button" class="btn-calc" onclick="calcularGeneral()">Calcular ritmos y splits →</button>
+        <button type="button" class="btn-clear" onclick="limpiarGeneral()">Limpiar</button>
+      </div>
+    </div>
+
+    <div class="results" id="results-gen">
+
+      <div class="card">
+        <div class="card-title">🏅 Resumen de tu marca</div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-icon">📏</div>
+            <div class="metric-val" id="rg-dist">—</div>
+            <div class="metric-label">Distancia</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">⏱️</div>
+            <div class="metric-val green" id="rg-tiempo">—</div>
+            <div class="metric-label">Tiempo total</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">⚡</div>
+            <div class="metric-val green" id="rg-ritmo">—</div>
+            <div class="metric-label">Ritmo /km</div>
+          </div>
+          <div class="metric">
+            <div class="metric-icon">🇺🇸</div>
+            <div class="metric-val" id="rg-ritmo-mi">—</div>
+            <div class="metric-label">Ritmo /mi</div>
+          </div>
+        </div>
+
+        <div class="section-sep"></div>
+
+        <div class="info-row">
+          <span class="info-key">Distancia en metros y millas</span>
+          <span class="info-val" id="rg-dist-alt">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Velocidad promedio</span>
+          <span class="info-val" id="rg-vel">—</span>
+        </div>
+
+        <div class="section-sep"></div>
+        <div class="sub-section-title">🏟️ Equivalencia en Pista y Plaza Bolívar</div>
+
+        <div class="info-row">
+          <span class="info-key">Tiempo en pista (400 m)</span>
+          <span class="info-val" id="rg-tpista">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Tiempo por vuelta Plaza Bolívar (367.5 m)</span>
+          <span class="info-val" id="rg-tplaza">—</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Equivalente en vueltas a la Plaza Bolívar</span>
+          <span class="info-val" id="rg-vplaza">—</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 Parciales (Splits)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="th-split-label">Km</th>
+                <th>Ritmo</th>
+                <th>Parcial</th>
+                <th>Acumulado</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-splits"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🏁 Referencias rápidas a tu ritmo</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Distancia</th>
+                <th>Kilómetros</th>
+                <th>Tiempo estimado</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-ref-gen"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="tab-vdot" style="display:none">
+
+    <div class="card">
+      <div class="card-title">📈 Calculadora V.O2 (Jack Daniels)</div>
+      <iframe src="https://vdoto2.com/calculator/embed/" width="100%" height="780" style="border:none;border-radius:12px;background:#fff;display:block" loading="lazy" title="Calculadora V.O2 Jack Daniels"></iframe>
+      <p class="vdot-note">Si prefieres abrirla en pantalla completa: <a href="https://vdoto2.com/calculator/" target="_blank" rel="noopener">vdoto2.com/calculator ↗</a></p>
+    </div>
+
+  </div>
+
   <div class="footer">Hecho con ❤️ para los corredores de <strong>Carora</strong></div>
 </div>
 
 <script>
 const DIST_VUELTA = 367.5;
+const DIST_PISTA = 400;
+const KM_POR_MILLA = 1.609344;
 
 function parseTiempo(s){
   s = s.trim().replace(/[.,]/g,':');
@@ -379,15 +584,14 @@ let tabActual = 'tab-calc';
 
 function cambiarTab(tabId){
   tabActual = tabId;
-  const isCalc = tabId === 'tab-calc';
-  document.getElementById('tab-calc').style.display = isCalc ? 'block' : 'none';
-  document.getElementById('tab-sum').style.display = isCalc ? 'none' : 'block';
-  const btnCalc = document.getElementById('btn-tab-calc');
-  const btnSum = document.getElementById('btn-tab-sum');
-  btnCalc.classList.toggle('active', isCalc);
-  btnSum.classList.toggle('active', !isCalc);
-  btnCalc.setAttribute('aria-selected', String(isCalc));
-  btnSum.setAttribute('aria-selected', String(!isCalc));
+  const tabs = ['tab-calc', 'tab-sum', 'tab-gen', 'tab-vdot'];
+  tabs.forEach(id => {
+    const isActive = id === tabId;
+    document.getElementById(id).style.display = isActive ? 'block' : 'none';
+    const btn = document.getElementById(`btn-${id}`);
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', String(isActive));
+  });
 }
 
 function calcular(){
@@ -429,6 +633,8 @@ function calcular(){
   document.getElementById('r-ritmo').textContent=ritmoStr(ritmoSegKm);
   document.getElementById('r-tvuelta').textContent=segsAStr(tVuelta)+' / vuelta';
   document.getElementById('r-vel').textContent=vel+' km/h';
+  document.getElementById('r-tpista').textContent=segsAStr(ritmoSegKm*0.4)+' / 400 m';
+  document.getElementById('r-vpista').textContent=(distM/DIST_PISTA).toFixed(2)+' vueltas';
 
   renderTablaReferencias('tabla-ref', ritmoSegKm, vueltas);
 
@@ -537,6 +743,8 @@ function calcularSumadora(){
   document.getElementById('rs-tvuelta').textContent = segsAStr(tVueltaProm) + ' / vuelta';
   document.getElementById('rs-tbloque').textContent = segsAStr(tBloqueProm) + ' / bloque';
   document.getElementById('rs-vel').textContent = velProm + ' km/h';
+  document.getElementById('rs-tpista').textContent = segsAStr(ritmoPromSegKm * 0.4) + ' / 400 m';
+  document.getElementById('rs-vpista').textContent = ((totalDistKm * 1000) / DIST_PISTA).toFixed(2) + ' vueltas';
 
   let minRitmo = Infinity;
   if(bloques.length > 1){
@@ -552,6 +760,7 @@ function calcularSumadora(){
       <td>${segsAStr(b.tiempoSeg)}</td>
       <td class="td-time">${ritmoStr(b.ritmoSegKm)}</td>
       <td>${segsAStr(b.tVuelta)}</td>
+      <td>${segsAStr(b.ritmoSegKm * 0.4)}</td>
     </tr>`;
   }).join('');
   document.getElementById('tabla-bloques').innerHTML = tbodyBloques;
@@ -571,10 +780,180 @@ function limpiarSumadora(){
 
 initSumadora();
 
+function parseDecimal(s){
+  const clean = s.trim().replace(',', '.');
+  if(!clean || isNaN(clean)) return null;
+  const val = parseFloat(clean);
+  return isFinite(val) ? val : null;
+}
+
+function setPresetGen(dist, unidad){
+  document.getElementById('gen-dist').value = dist;
+  document.getElementById('gen-unidad').value = unidad;
+  hideErr('err-gen');
+}
+
+function formatDistKm(km){
+  return Number.isInteger(km) ? String(km) : String(parseFloat(km.toFixed(3)));
+}
+
+function calcularSplits(distKm, tiempoSeg, estrategia){
+  const delta = estrategia === 'neg4' ? 0.04 : estrategia === 'neg2' ? 0.02 : 0;
+  const ritmoProm = tiempoSeg / distKm;
+  const tramos = [];
+  let esMetros = false;
+
+  if(distKm < 1){
+    esMetros = true;
+    const distM = distKm * 1000;
+    const stepM = distM <= 400 ? 100 : 200;
+    let cur = 0;
+    while(cur + stepM < distM - 0.5){
+      const next = cur + stepM;
+      tramos.push({ label: `${Math.round(next)} m`, lenKm: stepM / 1000, endKm: next / 1000 });
+      cur = next;
+    }
+    const remM = distM - cur;
+    if(remM > 0.5){
+      tramos.push({ label: `${parseFloat(distM.toFixed(1))} m`, lenKm: remM / 1000, endKm: distKm });
+    }
+  } else {
+    const stepKm = distKm > 50 ? 5 : 1;
+    let cur = 0;
+    while(cur + stepKm <= distKm + 0.0001 && tramos.length < 50){
+      const next = cur + stepKm;
+      if(next > distKm + 0.0001) break;
+      tramos.push({ label: `${formatDistKm(next)} km`, lenKm: stepKm, endKm: next });
+      cur = next;
+    }
+    const remKm = distKm - cur;
+    if(remKm > 0.005){
+      tramos.push({ label: `${formatDistKm(distKm)} km`, lenKm: remKm, endKm: distKm });
+    }
+  }
+
+  const n = tramos.length;
+  if(n === 0) return { esMetros, splits: [] };
+
+  const rawTimes = tramos.map((t, i) => {
+    const factor = n === 1 || delta === 0 ? 1 : (1 + delta) - (2 * delta * i) / (n - 1);
+    return t.lenKm * ritmoProm * factor;
+  });
+  const sumRaw = rawTimes.reduce((a, b) => a + b, 0);
+  const scale = tiempoSeg / sumRaw;
+
+  let acum = 0;
+  const splits = tramos.map((t, i) => {
+    const segT = rawTimes[i] * scale;
+    acum += segT;
+    const isLast = i === n - 1;
+    return {
+      label: t.label,
+      ritmoSegKm: segT / t.lenKm,
+      parcialSeg: segT,
+      acumSeg: isLast ? tiempoSeg : acum
+    };
+  });
+
+  return { esMetros, splits };
+}
+
+function calcularGeneral(){
+  hideErr('err-gen');
+  const dStr = document.getElementById('gen-dist').value.trim();
+  const unidad = document.getElementById('gen-unidad').value;
+  const tStr = document.getElementById('gen-tiempo').value.trim();
+  const rStr = document.getElementById('gen-ritmo').value.trim();
+  const estrategia = document.getElementById('gen-estrategia').value;
+
+  const distVal = parseDecimal(dStr);
+  if(distVal === null || distVal <= 0) return showErr('Escribe una distancia válida.', 'err-gen');
+
+  let distKm = distVal;
+  if(unidad === 'm') distKm = distVal / 1000;
+  else if(unidad === 'mi') distKm = distVal * KM_POR_MILLA;
+
+  let tiempoSeg = null, ritmoSegKm = null;
+
+  if(tStr && rStr){
+    tiempoSeg = parseTiempo(tStr);
+    ritmoSegKm = parseRitmo(rStr);
+    if(tiempoSeg === null || ritmoSegKm === null || tiempoSeg <= 0 || ritmoSegKm <= 0){
+      return showErr('Formato inválido. Usa mm:ss o hh:mm:ss.', 'err-gen');
+    }
+  } else if(tStr){
+    tiempoSeg = parseTiempo(tStr);
+    if(tiempoSeg === null || tiempoSeg <= 0) return showErr('Tiempo inválido. Ej: 45:00', 'err-gen');
+    ritmoSegKm = tiempoSeg / distKm;
+  } else if(rStr){
+    ritmoSegKm = parseRitmo(rStr);
+    if(ritmoSegKm === null || ritmoSegKm <= 0) return showErr('Ritmo inválido. Ej: 4:30', 'err-gen');
+    tiempoSeg = ritmoSegKm * distKm;
+  } else {
+    return showErr('Ingresa el tiempo o el ritmo.', 'err-gen');
+  }
+
+  const distM = distKm * 1000;
+  const distMi = distKm / KM_POR_MILLA;
+  const vel = (distKm / (tiempoSeg / 3600)).toFixed(2);
+  const ritmoMiSeg = ritmoSegKm * KM_POR_MILLA;
+
+  document.getElementById('rg-dist').textContent = formatDistKm(distKm) + ' km';
+  document.getElementById('rg-tiempo').textContent = segsAStr(tiempoSeg);
+  document.getElementById('rg-ritmo').textContent = ritmoStr(ritmoSegKm);
+  document.getElementById('rg-ritmo-mi').textContent = ritmoStr(ritmoMiSeg).replace('/km', '/mi');
+  document.getElementById('rg-dist-alt').textContent = `${Math.round(distM).toLocaleString('es-VE')} m · ${distMi.toFixed(3)} mi`;
+  document.getElementById('rg-vel').textContent = vel + ' km/h';
+  document.getElementById('rg-tpista').textContent = segsAStr(ritmoSegKm * 0.4) + ' / 400 m';
+  document.getElementById('rg-tplaza').textContent = segsAStr(ritmoSegKm * (DIST_VUELTA / 1000)) + ' / vuelta';
+  document.getElementById('rg-vplaza').textContent = (distM / DIST_VUELTA).toFixed(2) + ' vueltas';
+
+  const { esMetros, splits } = calcularSplits(distKm, tiempoSeg, estrategia);
+  document.getElementById('th-split-label').textContent = esMetros ? 'Tramo' : 'Km';
+  document.getElementById('tabla-splits').innerHTML = splits.map(s => `<tr>
+    <td class="td-main">${s.label}</td>
+    <td>${ritmoStr(s.ritmoSegKm)}</td>
+    <td class="td-dist">${segsAStr(s.parcialSeg)}</td>
+    <td class="td-time">${segsAStr(s.acumSeg)}</td>
+  </tr>`).join('');
+
+  const refsGen = [
+    { label: '400 m', km: 0.4 },
+    { label: '1K', km: 1 },
+    { label: '3K', km: 3 },
+    { label: '5K', km: 5 },
+    { label: '10K', km: 10 },
+    { label: '15K', km: 15 },
+    { label: 'Media Maratón', km: 21.097 },
+    { label: 'Maratón', km: 42.195 },
+  ];
+  document.getElementById('tabla-ref-gen').innerHTML = refsGen.map(r => {
+    const isActive = Math.abs(r.km - distKm) < 0.005;
+    return `<tr${isActive ? ' style="background:rgba(92,184,92,0.07)"' : ''}>
+      <td class="td-main">${r.label}${isActive ? ' <span class="badge-ref">tu meta</span>' : ''}</td>
+      <td class="td-dist">${formatDistKm(r.km)} km</td>
+      <td class="td-time">${segsAStr(ritmoSegKm * r.km)}</td>
+    </tr>`;
+  }).join('');
+
+  const res = document.getElementById('results-gen');
+  res.style.display = 'block';
+  res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function limpiarGeneral(){
+  ['gen-dist', 'gen-tiempo', 'gen-ritmo'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('gen-unidad').value = 'km';
+  document.getElementById('gen-estrategia').value = 'parejo';
+  document.getElementById('results-gen').style.display = 'none';
+  hideErr('err-gen');
+}
+
 document.addEventListener('keydown', e => {
   if(e.key === 'Enter'){
     if(tabActual === 'tab-calc') calcular();
-    else calcularSumadora();
+    else if(tabActual === 'tab-sum') calcularSumadora();
+    else if(tabActual === 'tab-gen') calcularGeneral();
   }
 });
 </script>
